@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LINEA — Tailoring, hung in order of price</title>
+<meta name="description" content="LINEA is a curated rail of tailoring houses, from ready-to-wear to bespoke-grade cloth, hung in order of price from $699 to $9.5K.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%23C7A159%22>◆</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,450;0,9..144,600;1,9..144,450&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="logo"><span class="mark">◆</span>LINEA</a>
+    <nav class="links">
+      <a href="#rail">The Rail</a>
+      <a href="#craft">What We Look For</a>
+      <a href="#contact">Enquire</a>
+    </nav>
+    <a href="#contact" class="nav-cta">ENQUIRE →</a>
+    <button class="menu-toggle" id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#rail">The Rail</a>
+    <a href="#craft">What We Look For</a>
+    <a href="#contact">Enquire</a>
+  </nav>
+</header>
+
+<main id="view-home">
+
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <p class="eyebrow">A curated line of tailoring houses</p>
+    <h1>Every suit, hung <em>in order</em> of what it costs.</h1>
+    <p class="hero-sub">No mystery pricing, no marketing fog. We put the best tailoring houses — from ready-to-wear to bespoke-grade cloth — on a single rail, running low to high, so you can walk it until your budget says stop.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="num">10</span><span class="label">Houses on the rail</span></div>
+      <div class="stat"><span class="num">$699–$9.5K</span><span class="label">Price range covered</span></div>
+      <div class="stat"><span class="num">100%</span><span class="label">Sorted, never shuffled</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="controls-section wrap" id="rail">
+  <div class="controls-head">
+    <div>
+      <h2 class="section-title">The Rail</h2>
+      <p class="section-note">Filter by house, then read it top to bottom — the rail always runs in price order.</p>
+    </div>
+    <div class="sort-toggle" role="group" aria-label="Sort order">
+      <button id="sort-asc" class="active">LOW → HIGH</button>
+      <button id="sort-desc">HIGH → LOW</button>
+    </div>
+  </div>
+
+  <div class="filters" id="filters"></div>
+
+  <div class="legend">
+    <span><span class="dot"></span> Brass pin marks each stop on the rail</span>
+    <span>◆ Swatch = fabric weave, not actual product photo</span>
+    <span>Prices shown are indicative starting prices</span>
+  </div>
+</section>
+
+<section class="rail-section wrap">
+  <div class="rail" id="rail-list">
+    <div class="spine"></div>
+  </div>
+  <p class="rail-end" id="rail-count">— end of rail —</p>
+</section>
+
+<section class="craft" id="craft">
+  <div class="craft-inner">
+    <p class="eyebrow">Before you buy</p>
+    <h2 class="section-title">What actually separates a good suit from a great one</h2>
+    <div class="craft-grid">
+      <div class="craft-item">
+        <span class="n">01</span>
+        <h3>Canvas, not glue</h3>
+        <p>A full or half-canvassed chest moulds to your body over years. Fused (glued) interlinings are cheaper but hold their shape only as long as the glue does.</p>
+      </div>
+      <div class="craft-item">
+        <span class="n">02</span>
+        <h3>Cloth weight &amp; fibre</h3>
+        <p>Look at grams per metre and fibre source — Australian merino, Italian mills like Loro Piana or Zegna's own, and English worsteds all wear differently.</p>
+      </div>
+      <div class="craft-item">
+        <span class="n">03</span>
+        <h3>Hand-finishing</h3>
+        <p>Pick stitching on the lapel, a working surgeon's cuff, and hand-set sleeves are slow to do by machine — their presence is a reliable tell of real labour.</p>
+      </div>
+      <div class="craft-item">
+        <span class="n">04</span>
+        <h3>The shoulder</h3>
+        <p>Roped, soft, or structured — the shoulder is the hardest part of a jacket to alter later. Try this on in person before anything else.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <p class="eyebrow" style="justify-content:center;">Not a shop, yet</p>
+  <h2 class="section-title">Found one on the rail you like?</h2>
+  <p class="hero-sub">This is a showcase — we don't process payments here. Send us a note with the house and price point that caught your eye, and we'll help from there.</p>
+  <div class="cta-row">
+    <a href="mailto:hello@linea-suits.example" class="btn-primary">EMAIL US →</a>
+    <a href="#rail" class="btn-ghost">BACK TO THE RAIL</a>
+  </div>
+  <p class="foot-note">LINEA — a tailoring showcase · fabric swatches are illustrative, not product photography</p>
+</footer>
+
+</main>
+
+<main id="view-suit" class="suit-page" hidden>
+  <div class="wrap suit-page-inner">
+    <a href="#rail" class="back-link">← BACK TO THE RAIL</a>
+
+    <div class="suit-page-grid">
+      <div class="gallery">
+        <div class="gallery-main" id="gallery-main"></div>
+        <p class="gallery-caption" id="gallery-caption"></p>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+        <div class="color-picker">
+          <span class="color-picker-label">COLOUR — <span id="color-name"></span></span>
+          <div class="color-swatches" id="color-swatches"></div>
+        </div>
+      </div>
+      <div class="suit-page-info">
+        <p class="card-brand" id="suit-page-brand"></p>
+        <h1 class="suit-page-name" id="suit-page-name"></h1>
+        <div class="modal-price-row">
+          <span class="price" id="suit-page-price"></span>
+          <span class="tier" id="suit-page-tier"></span>
+        </div>
+        <p class="modal-desc" id="suit-page-desc"></p>
+        <ul class="modal-specs" id="suit-page-specs"></ul>
+        <a class="btn-primary" id="suit-page-cta" href="#">ENQUIRE ABOUT THIS SUIT →</a>
+        <p class="modal-note">Portrait is an illustrated placeholder showing fit &amp; fabric — swap in real photography when it's ready.</p>
+      </div>
+    </div>
+
+    <div class="related">
+      <p class="section-note" style="margin-bottom:20px;">Also on the rail</p>
+      <div class="related-grid" id="suit-page-related"></div>
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rayan Maghri — Designer &amp; Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Grain overlay + cursor glow — the site's signature texture -->
+<div class="grain" aria-hidden="true"></div>
+<div class="glow" aria-hidden="true"></div>
+
+<header class="nav">
+  <img src="2.png" alt="Logo" class="nav__mark">
+  <nav class="nav__links">
+    <a href="#work">[ Work ]</a>
+    <a href="#about">[ About ]</a>
+    <a href="#contact">[ Contact ]</a>
+  </nav>
+</header>
+
+<!-- Marquee ticker — the signature motif, echoes the reference site's scrolling bracket text -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <div class="marquee__group">
+      <span>PRODUCT DESIGN</span><span>AVAILABLE FOR WORK</span><span>FRONT-END DEVELOPMENT</span><span>BASED IN TUNIS</span>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 class="hero__title">
+      I DESIGN<br>
+      AND BUILD<br>
+      <span class="hero__title-outline">DIGITAL</span><br>
+      THINGS.
+    </h1>
+    <p class="hero__lede">
+      Rayan Maghri — product designer and front-end developer.
+      Currently based in <span class="js-location">Tunis</span>, working across brand, interface, and code.
+    </p>
+    <a class="hero__cta" href="#work">View selected work ↓</a>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <p class="section-label">[ 01 / About ]</p>
+    <div class="about__grid">
+      <div class="about__text">
+        <p>
+          I'm obsessed with growth. Whether it's creating videos, designing websites,
+          or pushing myself in competitive games, I enjoy turning ideas into reality.
+          I believe consistency beats talent when talent stops showing up.
+        </p>
+        <p>
+          Before focusing on development, I explored content creation, competitive
+          gaming, and countless personal projects. Today I dedicate my time to designing
+          and building websites while continuously learning, experimenting, and pushing
+          myself to create work I'm proud to put my name on.
+        </p>
+      </div>
+      <ul class="about__facts">
+        <li><span>Based in</span><strong class="js-location">Tunis</strong></li>
+        <li><span>Focus</span><strong>Product design, front-end</strong></li>
+        <li><span>Available</span><strong class="js-availability">Open to new projects</strong></li>
+        <li><span>Local time</span><strong class="js-time">--:--</strong></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work" id="work">
+    <p class="section-label">[ 02 / Selected Work ]</p>
+    <div class="work__list">
+
+      <article class="work__item">
+  <div class="work__index">01</div>
+  <div class="work__body">
+    <h3>Premium Menswear</h3>
+    <p>A showcase site for a suits and high-end clothing brand — built to highlight the product line with a clean, upscale feel.</p>
+    <div class="work__tags"><span>E-commerce</span><span>Web Design</span></div>
+  </div>
+  <a class="work__link" href="Project-1/index.html">View →</a>
+</article>
+
+<article class="work__item">
+  <div class="work__index">02</div>
+  <div class="work__body">
+    <h3>Classic &amp; Sport</h3>
+    <p>A clothing site covering both classic and sportswear lines, designed to work for two different product styles under one brand.</p>
+    <div class="work__tags"><span>E-commerce</span><span>Web Design</span></div>
+  </div>
+  <a class="work__link" href="Project-2/index_7.html">View →</a>
+</article>
+
+<article class="work__item">
+  <div class="work__index">03</div>
+  <div class="work__body">
+    <h3>Injection &amp; Extrusion PVC</h3>
+    <p>A business site for a plastic injection and PVC extrusion manufacturer — focused on presenting their industrial capabilities clearly.</p>
+    <div class="work__tags"><span>Business</span><span>Web Design</span></div>
+  </div>
+  <a class="work__link" href="Project-3/index.html">View →</a>
+</article>
+
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <p class="section-label">[ 03 / Contact ]</p>
+    <h2 class="contact__title">Let's talk.</h2>
+    <p class="contact__lede">
+      The fastest way to reach me is email. I read everything, even if the reply takes a day or two.
+    </p>
+    <a class="contact__email" href="mailto:buildify.tn@gmail.com">buildify.tn@gmail.com</a>
+    <div class="contact__socials">
+      <a href="https://www.instagram.com/_rayan.jpg/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@rayanmaghri" target="_blank" rel="noopener">TikTok</a>
+      <a href="https://www.youtube.com/@raymag1013" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <span>© <span class="js-year"></span> Rayan Maghri</span>
+  <span>[ Ink ]</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

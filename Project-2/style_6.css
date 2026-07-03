@@ -1,0 +1,335 @@
+/* ===== RESET & TOKENS ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  /* Classic theme */
+  --classic-bg: #EFEAE3;
+  --classic-ink: #1F2A3C;
+  --classic-brass: #A9895C;
+  --classic-brass-dark: #8A6D42;
+
+  /* Sport theme */
+  --sport-bg: #14171A;
+  --sport-bg-2: #1D2126;
+  --sport-volt: #D6FF3F;
+  --sport-white: #F5F5F0;
+
+  --radius: 2px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Cormorant Garamond', serif;
+  background: var(--classic-bg);
+  color: var(--classic-ink);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+img { max-width: 100%; display: block; }
+
+/* ===== NAV ===== */
+#mainNav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(20, 23, 26, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(214, 255, 63, 0.15);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: var(--sport-white);
+}
+.nav-links { display: flex; gap: 32px; }
+.nav-link {
+  font-family: 'Oswald', sans-serif;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sport-white);
+  opacity: 0.75;
+  transition: opacity 0.2s, color 0.2s;
+}
+.nav-link:hover { opacity: 1; color: var(--sport-volt); }
+
+/* ===== SPLIT HERO ===== */
+.hero {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  padding-top: 0;
+}
+.hero-half {
+  width: 50%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero-classic {
+  background: linear-gradient(160deg, #EFEAE3 0%, #E4DCCB 100%);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0% 100%);
+}
+.hero-sport {
+  background: linear-gradient(200deg, #14171A 0%, #1D2126 100%);
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0% 100%);
+  margin-left: -8%;
+}
+.hero-content {
+  text-align: center;
+  padding: 40px;
+  max-width: 380px;
+}
+.hero-classic .hero-content { padding-right: 60px; }
+.hero-sport .hero-content { padding-left: 60px; }
+
+.eyebrow {
+  font-family: 'Oswald', sans-serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-classic .eyebrow { color: var(--classic-brass-dark); }
+.hero-sport .eyebrow { color: var(--sport-volt); }
+
+.hero-title {
+  font-size: clamp(44px, 7vw, 72px);
+  line-height: 1;
+  margin-bottom: 18px;
+}
+.hero-classic .hero-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 700;
+  color: var(--classic-ink);
+}
+.hero-sport .hero-title {
+  font-family: 'Archivo Black', sans-serif;
+  color: var(--sport-white);
+  font-style: italic;
+  transform: skewX(-3deg);
+}
+
+.hero-sub {
+  font-size: 18px;
+  margin-bottom: 32px;
+  opacity: 0.8;
+}
+.hero-sport .hero-sub {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  color: var(--sport-white);
+}
+
+.btn {
+  display: inline-block;
+  padding: 14px 32px;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.btn-classic {
+  font-family: 'Oswald', sans-serif;
+  border: 1px solid var(--classic-ink);
+  color: var(--classic-ink);
+}
+.btn-classic:hover { background: var(--classic-ink); color: var(--classic-bg); }
+
+.btn-sport {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  background: var(--sport-volt);
+  color: var(--sport-bg);
+  transform: skewX(-8deg);
+}
+.btn-sport:hover { transform: skewX(-8deg) scale(1.05); }
+
+.hero-seam {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-90deg);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: var(--sport-volt);
+  z-index: 5;
+  pointer-events: none;
+  white-space: nowrap;
+  text-shadow: 0 0 12px rgba(0,0,0,0.4);
+}
+
+/* ===== SHARED SECTION LAYOUT ===== */
+.section-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 32px;
+}
+.section-eyebrow {
+  font-size: 14px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
+}
+.section-title {
+  font-size: clamp(36px, 5vw, 56px);
+  margin-bottom: 20px;
+}
+.section-desc {
+  max-width: 560px;
+  font-size: 19px;
+  margin-bottom: 60px;
+  opacity: 0.85;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 32px;
+}
+.product-card { display: flex; flex-direction: column; gap: 12px; }
+.product-img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background-size: cover;
+  background-position: center;
+  border-radius: var(--radius);
+}
+.price { font-size: 18px; opacity: 0.8; }
+.btn-small {
+  align-self: flex-start;
+  padding: 10px 22px;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 4px;
+  transition: all 0.2s;
+}
+
+/* ===== CLASSIC THEME SECTION ===== */
+.classic-theme {
+  background: var(--classic-bg);
+  color: var(--classic-ink);
+}
+.classic-theme .section-eyebrow {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--classic-brass-dark);
+}
+.classic-theme .section-title {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+}
+.classic-theme h3 {
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  font-size: 20px;
+}
+.btn-classic-outline {
+  font-family: 'Oswald', sans-serif;
+  border: 1px solid var(--classic-brass-dark);
+  color: var(--classic-brass-dark);
+}
+.btn-classic-outline:hover { background: var(--classic-brass-dark); color: var(--classic-bg); }
+
+/* ===== SPORT THEME SECTION ===== */
+.sport-theme {
+  background: var(--sport-bg);
+  color: var(--sport-white);
+}
+.sport-theme .section-eyebrow {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  color: var(--sport-volt);
+}
+.sport-theme .section-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-style: italic;
+  transform: skewX(-2deg);
+}
+.sport-theme h3 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.sport-card .product-img { clip-path: polygon(0 0, 100% 0, 100% 92%, 0 100%); }
+.btn-sport-outline {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  border: 1px solid var(--sport-volt);
+  color: var(--sport-volt);
+}
+.btn-sport-outline:hover { background: var(--sport-volt); color: var(--sport-bg); }
+
+/* ===== FOOTER ===== */
+footer {
+  background: var(--sport-bg);
+  color: var(--sport-white);
+  border-top: 1px solid rgba(214, 255, 63, 0.2);
+  text-align: center;
+  padding: 60px 32px;
+}
+.footer-brand {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+.footer-small { opacity: 0.5; font-size: 13px; margin-top: 16px; font-family: 'Oswald', sans-serif; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%) translateY(120%);
+  background: var(--sport-volt);
+  color: var(--sport-bg);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 14px 28px;
+  border-radius: var(--radius);
+  transition: transform 0.35s ease;
+  z-index: 200;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 800px) {
+  .hero { flex-direction: column; min-height: auto; }
+  .hero-half { width: 100%; min-height: 60vh; clip-path: none !important; margin-left: 0 !important; }
+  .hero-seam { display: none; }
+  .nav-links { gap: 18px; }
+  .section-inner { padding: 70px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* Focus visibility */
+a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--sport-volt);
+  outline-offset: 3px;
+}

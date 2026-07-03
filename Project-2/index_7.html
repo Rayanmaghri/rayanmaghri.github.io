@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STRIDE — Classic &amp; Sport Shoes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fraunces:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & TOKENS ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #0A0A09;
+  --bg-raised: #141311;
+  --bg-raised-2: #1B1A16;
+  --line: rgba(245, 240, 230, 0.09);
+  --line-strong: rgba(245, 240, 230, 0.16);
+  --ink: #F3EFE7;
+  --muted: rgba(243, 239, 231, 0.56);
+  --muted-dim: rgba(243, 239, 231, 0.36);
+
+  --brass: #C9975C;
+  --brass-soft: #E3BD8B;
+  --brass-dim: #8A6D42;
+
+  --volt: #D6FF3F;
+  --volt-dim: #9AB92C;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+
+  --display: 'Bebas Neue', sans-serif;
+  --serif: 'Fraunces', serif;
+  --mono: 'Space Mono', monospace;
+  --body: 'Inter', -apple-system, sans-serif;
+}
+
+html { scroll-behavior: smooth; background: var(--bg); }
+
+body {
+  font-family: var(--body);
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+  position: relative;
+}
+
+a { text-decoration: none; color: inherit; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+img { max-width: 100%; display: block; }
+ul { list-style: none; }
+
+/* ===== GRAIN ===== */
+.grain {
+  position: fixed; inset: 0; z-index: 300;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== NAV ===== */
+#mainNav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(10, 10, 9, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav-inner {
+  max-width: 1320px; margin: 0 auto; padding: 20px 32px;
+  display: flex; align-items: center; gap: 40px;
+}
+.logo {
+  font-family: var(--display);
+  font-size: 22px; letter-spacing: 3px;
+}
+.nav-links { display: flex; gap: 30px; flex: 1; }
+.nav-link {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px;
+  text-transform: uppercase; color: var(--muted);
+  transition: color 0.25s;
+}
+.nav-link:hover { color: var(--brass-soft); }
+.nav-actions { display: flex; gap: 22px; align-items: center; }
+.icon-btn {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--muted);
+  transition: color 0.25s;
+}
+.icon-btn:hover { color: var(--ink); }
+.cart-pill {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+  border: 1px solid var(--line-strong); padding: 9px 16px; border-radius: 999px;
+  color: var(--ink); transition: border-color 0.25s, color 0.25s;
+}
+.cart-pill:hover { border-color: var(--brass); color: var(--brass-soft); }
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center; align-items: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 140px 32px 80px;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: -10%;
+  background:
+    radial-gradient(ellipse 55% 70% at 82% 30%, rgba(201,151,92,0.35), transparent 60%),
+    radial-gradient(ellipse 40% 50% at 78% 22%, rgba(255,244,225,0.30), transparent 65%);
+  filter: blur(10px);
+  animation: driftGlow 22s ease-in-out infinite alternate;
+  z-index: 0;
+}
+@keyframes driftGlow {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-3%, 2%) scale(1.06); }
+}
+.hero-word {
+  position: relative; z-index: 1;
+  font-family: var(--display);
+  font-size: clamp(90px, 20vw, 300px);
+  line-height: 0.85;
+  letter-spacing: 2px;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(243,239,231,0.18);
+  background: linear-gradient(120deg, rgba(243,239,231,0.06), rgba(243,239,231,0.02));
+  -webkit-background-clip: text;
+  background-clip: text;
+  user-select: none;
+}
+.hero-eyebrow {
+  position: relative; z-index: 1;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 4px; text-transform: uppercase;
+  color: var(--brass-soft); margin-top: -18px; margin-bottom: 26px;
+}
+.hero-finder {
+  position: relative; z-index: 1;
+  width: 100%; max-width: 560px;
+  display: flex; align-items: center; gap: 12px;
+  background: rgba(20, 19, 17, 0.75);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 8px 8px 8px 22px;
+  backdrop-filter: blur(6px);
+  margin-bottom: 28px;
+}
+.hero-finder input {
+  flex: 1; background: none; border: none; outline: none;
+  font-family: var(--body); font-size: 14px; color: var(--ink);
+}
+.hero-finder input::placeholder { color: var(--muted-dim); }
+.hero-finder button {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--brass); color: #14100A;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; flex-shrink: 0;
+  transition: transform 0.2s, background 0.2s;
+}
+.hero-finder button:hover { transform: scale(1.06); background: var(--brass-soft); }
+
+.hero-sub {
+  position: relative; z-index: 1;
+  max-width: 480px; font-size: 15px; line-height: 1.6; color: var(--muted);
+  margin-bottom: 34px;
+}
+.hero-ctas { position: relative; z-index: 1; display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+
+.btn {
+  display: inline-block; padding: 14px 30px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+  border-radius: var(--radius-sm);
+  transition: transform 0.2s, background 0.2s, color 0.2s, border-color 0.2s;
+}
+.btn-brass { background: var(--brass); color: #14100A; font-weight: 700; }
+.btn-brass:hover { transform: translateY(-2px); background: var(--brass-soft); }
+.btn-ghost { border: 1px solid var(--line-strong); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--brass); color: var(--brass-soft); }
+.btn-volt { background: var(--volt); color: #14170A; font-weight: 700; }
+.btn-volt:hover { transform: translateY(-2px); background: #E4FF6E; }
+.btn-outline-volt { border: 1px solid var(--volt); color: var(--volt); }
+.btn-outline-volt:hover { background: var(--volt); color: #14170A; }
+.btn-outline-brass { border: 1px solid var(--brass-dim); color: var(--brass-soft); }
+.btn-outline-brass:hover { background: var(--brass); color: #14100A; border-color: var(--brass); }
+
+.scroll-hint {
+  position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+  font-family: var(--mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--muted-dim); z-index: 1;
+}
+
+/* ===== INTRO TILES ===== */
+.intro-tiles {
+  max-width: 1320px; margin: 0 auto; padding: 0 32px 100px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.tile {
+  position: relative;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 34px 30px;
+  display: flex; flex-direction: column; gap: 8px;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.tile:hover { transform: translateY(-4px); }
+.tile-classic:hover { border-color: var(--brass-dim); }
+.tile-sport:hover { border-color: var(--volt-dim); }
+.tile::after {
+  content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.3s;
+  pointer-events: none;
+}
+.tile-classic::after { background: radial-gradient(circle at 90% 10%, rgba(201,151,92,0.14), transparent 60%); }
+.tile-sport::after { background: radial-gradient(circle at 90% 10%, rgba(214,255,63,0.12), transparent 60%); }
+.tile:hover::after { opacity: 1; }
+.tile-eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+.tile-classic .tile-eyebrow { color: var(--brass-soft); }
+.tile-sport .tile-eyebrow { color: var(--volt); }
+.tile-title { font-family: var(--display); font-size: 40px; letter-spacing: 1px; }
+.tile-desc { font-size: 13px; color: var(--muted); max-width: 320px; }
+.tile-arrow { position: absolute; top: 30px; right: 30px; font-size: 20px; color: var(--muted); }
+
+/* ===== SHARED SECTION LAYOUT ===== */
+.section-inner { max-width: 1320px; margin: 0 auto; padding: 90px 32px; }
+.section-head {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  flex-wrap: wrap; gap: 24px; margin-bottom: 52px;
+}
+.section-eyebrow { font-size: 13px; letter-spacing: 1px; margin-bottom: 14px; }
+.classic-theme .section-eyebrow { font-family: var(--serif); font-style: italic; color: var(--brass-soft); }
+.sport-theme .section-eyebrow { font-family: var(--mono); letter-spacing: 3px; text-transform: uppercase; font-size: 11px; color: var(--volt); }
+.section-title { font-size: clamp(32px, 4.5vw, 50px); margin-bottom: 14px; }
+.classic-theme .section-title { font-family: var(--serif); font-weight: 500; font-style: italic; }
+.sport-theme .section-title { font-family: var(--display); letter-spacing: 1px; }
+.section-desc { max-width: 440px; font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+
+/* ===== PRODUCT GRID ===== */
+.bento-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-bottom: 64px; }
+.product-card.featured { grid-column: span 2; }
+.product-card { display: flex; flex-direction: column; }
+.product-img-wrap {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  aspect-ratio: 4 / 3.3; margin-bottom: 16px;
+  background: var(--bg-raised); border: 1px solid var(--line);
+}
+.product-card.featured .product-img-wrap { aspect-ratio: 16 / 10.5; }
+.product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease, filter 0.5s ease; filter: grayscale(0.15) brightness(0.92); }
+.product-card:hover .product-img-wrap img { transform: scale(1.05); filter: grayscale(0) brightness(1); }
+.tag {
+  position: absolute; top: 14px; left: 14px; z-index: 2;
+  font-family: var(--mono); font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+  padding: 5px 11px; border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+.tag-brass { background: rgba(201,151,92,0.85); color: #14100A; }
+.tag-volt { background: rgba(214,255,63,0.9); color: #14170A; }
+.tag-sale { background: rgba(243,239,231,0.9); color: #14100A; }
+
+.product-info { display: flex; flex-direction: column; gap: 3px; }
+.product-info h3 { font-size: 18px; font-weight: 500; }
+.classic-theme .product-info h3 { font-family: var(--serif); font-weight: 500; }
+.sport-theme .product-info h3 { font-family: var(--body); font-weight: 600; letter-spacing: 0.3px; }
+.product-sub { font-size: 12.5px; color: var(--muted-dim); margin-bottom: 6px; font-family: var(--mono); letter-spacing: 0.3px; }
+.product-meta { display: flex; justify-content: space-between; align-items: center; }
+.price { font-size: 15px; font-weight: 600; }
+.was { text-decoration: line-through; color: var(--muted-dim); font-weight: 400; margin-right: 8px; }
+.btn-small { padding: 9px 18px; font-size: 10.5px; }
+
+/* ===== FEATURE STRIP ===== */
+.feature-strip {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;
+  border-top: 1px solid var(--line); padding-top: 44px;
+}
+.feature-item { display: flex; flex-direction: column; gap: 8px; }
+.feature-mark { font-family: var(--mono); font-size: 11px; letter-spacing: 1px; }
+.classic-theme .feature-mark { color: var(--brass); }
+.sport-theme .feature-mark { color: var(--volt); }
+.feature-item h4 { font-size: 15.5px; font-weight: 600; letter-spacing: 0.2px; }
+.feature-item p { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+
+/* ===== LIFESTYLE BANNER ===== */
+.lifestyle-banner {
+  position: relative; border-radius: var(--radius); overflow: hidden;
+  min-height: 320px; display: flex; align-items: flex-end;
+  margin: 0 32px 0; max-width: 1320px; margin-inline: auto;
+  border: 1px solid var(--line);
+}
+.lifestyle-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.25) brightness(0.6); }
+.lifestyle-overlay { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10,10,9,0.92) 0%, rgba(10,10,9,0.15) 65%); }
+.lifestyle-content { position: relative; z-index: 2; padding: 40px 44px; max-width: 460px; }
+.lifestyle-content .section-eyebrow { margin-bottom: 10px; }
+.lifestyle-content h3 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 28px; margin-bottom: 10px; }
+.lifestyle-content p { font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
+
+/* ===== SPEC TICKER (sport) ===== */
+.ticker-wrap {
+  border-top: 1px solid rgba(214,255,63,0.18);
+  border-bottom: 1px solid rgba(214,255,63,0.18);
+  overflow: hidden; padding: 16px 0; margin-bottom: 64px;
+}
+.ticker-track {
+  display: flex; gap: 40px; width: max-content;
+  font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--volt);
+  animation: tickerScroll 26s linear infinite;
+}
+.ticker-track span { opacity: 0.85; }
+.ticker-track span::after { content: '·'; margin-left: 40px; color: rgba(214,255,63,0.4); }
+@keyframes tickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ===== TESTIMONIAL ===== */
+.testimonial-wrap { display: flex; justify-content: center; padding: 20px 32px 100px; }
+.testimonial-card {
+  max-width: 620px; text-align: center;
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 46px 42px;
+}
+.testimonial-mark { font-family: var(--serif); font-style: italic; font-size: 40px; color: var(--brass-soft); line-height: 1; margin-bottom: 14px; }
+.testimonial-card p { font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.55; margin-bottom: 18px; }
+.testimonial-name { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); }
+
+/* ===== NEWSLETTER ===== */
+.newsletter { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.newsletter-inner {
+  max-width: 1320px; margin: 0 auto; padding: 64px 32px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 26px;
+}
+.newsletter-inner h3 { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 26px; margin-bottom: 6px; }
+.newsletter-inner p { font-size: 13.5px; color: var(--muted); }
+.newsletter-form { display: flex; gap: 10px; flex-wrap: wrap; }
+.newsletter-form input {
+  padding: 13px 18px; border: 1px solid var(--line-strong); background: transparent;
+  color: var(--ink); font-family: var(--body); font-size: 13.5px; border-radius: var(--radius-sm);
+  min-width: 240px; outline: none; transition: border-color 0.2s;
+}
+.newsletter-form input:focus { border-color: var(--brass); }
+.newsletter-form input::placeholder { color: var(--muted-dim); }
+
+/* ===== FOOTER ===== */
+footer { padding: 70px 32px 36px; }
+.footer-inner { max-width: 1320px; margin: 0 auto; }
+.footer-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-bottom: 60px; }
+.footer-col { display: flex; flex-direction: column; gap: 11px; }
+.footer-col h5 { font-family: var(--mono); font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted-dim); margin-bottom: 3px; }
+.footer-col a { font-size: 13.5px; color: var(--muted); transition: color 0.2s; }
+.footer-col a:hover { color: var(--ink); }
+.footer-brand {
+  font-family: var(--display);
+  font-size: clamp(56px, 11vw, 150px);
+  letter-spacing: 4px;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--line-strong);
+  text-align: center;
+  line-height: 1;
+  margin-bottom: 20px;
+  user-select: none;
+}
+.footer-bottom {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  border-top: 1px solid var(--line); padding-top: 24px;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.5px; color: var(--muted-dim);
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed; bottom: 30px; left: 50%;
+  transform: translateX(-50%) translateY(140%);
+  background: var(--ink); color: #14100A;
+  font-family: var(--mono); font-weight: 700; letter-spacing: 0.5px; font-size: 12.5px;
+  padding: 14px 26px; border-radius: 999px;
+  transition: transform 0.4s cubic-bezier(.2,.9,.25,1); z-index: 200;
+  border: 1px solid var(--line-strong);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ===== SCROLL REVEAL ===== */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 980px) {
+  .bento-grid { grid-template-columns: repeat(2, 1fr); }
+  .product-card.featured { grid-column: span 2; }
+  .footer-cols { grid-template-columns: repeat(2, 1fr); }
+  .feature-strip { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .nav-links { display: none; }
+  .intro-tiles { grid-template-columns: 1fr; }
+  .bento-grid { grid-template-columns: 1fr; }
+  .product-card.featured { grid-column: span 1; }
+  .section-inner { padding: 64px 20px; }
+  .newsletter-inner { flex-direction: column; align-items: flex-start; }
+  .lifestyle-content { padding: 30px 26px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<!-- ============ NAV ============ -->
+<nav id="mainNav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">STRIDE</a>
+    <ul class="nav-links">
+      <li><a href="#classic" class="nav-link">Classic</a></li>
+      <li><a href="#sport" class="nav-link">Sport</a></li>
+      <li><a href="#" class="nav-link">Collections</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="icon-btn" aria-label="Search">Search</button>
+      <a href="#" class="cart-pill">Cart (0)</a>
+    </div>
+  </div>
+</nav>
+
+<div id="top"></div>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-eyebrow reveal">Since 1998 — Made to be worn in</div>
+  <h1 class="hero-word reveal">STRIDE</h1>
+  <form class="hero-finder reveal" onsubmit="return false;">
+    <input type="text" placeholder="Search classic oxfords, trail runners, more…">
+    <button type="submit" aria-label="Search">→</button>
+  </form>
+  <p class="hero-sub reveal">Two workshops, one house. Hand-finished leather on one side, engineered performance on the other — built for whichever mile you're on today.</p>
+  <div class="hero-ctas reveal">
+    <a href="#classic" class="btn btn-brass">Shop Classic</a>
+    <a href="#sport" class="btn btn-ghost">Shop Sport</a>
+  </div>
+  <div class="scroll-hint">Scroll ↓</div>
+</section>
+
+<!-- ============ INTRO TILES ============ -->
+<div class="intro-tiles">
+  <a href="#classic" class="tile tile-classic reveal">
+    <span class="tile-eyebrow">The Workshop</span>
+    <span class="tile-title">Classic</span>
+    <span class="tile-desc">Full-grain leather, Goodyear welts, patterns cut the way they were forty years ago.</span>
+    <span class="tile-arrow">↗</span>
+  </a>
+  <a href="#sport" class="tile tile-sport reveal">
+    <span class="tile-eyebrow">The Lab</span>
+    <span class="tile-title">Sport</span>
+    <span class="tile-desc">Foam-tuned midsoles, engineered mesh, built and tested on real routes.</span>
+    <span class="tile-arrow">↗</span>
+  </a>
+</div>
+
+<!-- ============ CLASSIC CATALOG ============ -->
+<section id="classic" class="classic-theme">
+  <div class="section-inner">
+
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow">— The Workshop Collection</div>
+        <h2 class="section-title">Classic Shoes</h2>
+        <p class="section-desc">Cut, lasted, and hand-stitched by the same benchmakers who trained under the house's founder. Leather ages; these are built to age well.</p>
+      </div>
+      <a href="#" class="btn btn-outline-brass">View all Classic</a>
+    </div>
+
+    <div class="bento-grid">
+
+      <article class="product-card featured reveal">
+        <div class="product-img-wrap">
+          <span class="tag tag-brass">New</span>
+          <img src="https://images.unsplash.com/photo-1673201183138-e68d0b47dbe5?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="a pair of brown shoes on a white background">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">FULL-GRAIN CALFSKIN</p>
+          <h3>The Oxford</h3>
+          <div class="product-meta">
+            <span class="price">$189.00</span>
+            <button class="btn btn-outline-brass btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <span class="tag tag-sale">Sale</span>
+          <img src="https://images.unsplash.com/photo-1614253429340-98120bd6d753?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="brown leather shoes on brown floor tiles">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">GOODYEAR WELT</p>
+          <h3>The Derby</h3>
+          <div class="product-meta">
+            <span class="price"><span class="was">$189</span>$169.00</span>
+            <button class="btn btn-outline-brass btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1576133384936-ea17c54e9fd4?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="pair of black leather shoes">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">WAXED CALF LEATHER</p>
+          <h3>The Chelsea Boot</h3>
+          <div class="product-meta">
+            <span class="price">$215.00</span>
+            <button class="btn btn-outline-brass btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1673201183171-0884d985b81d?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="a pair of brown shoes on a white surface">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">HAND-STITCHED APRON</p>
+          <h3>The Loafer</h3>
+          <div class="product-meta">
+            <span class="price">$155.00</span>
+            <button class="btn btn-outline-brass btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <span class="tag tag-brass">New</span>
+          <img src="https://images.unsplash.com/photo-1576133385309-203e67da8e58?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="pair of brown wingtip shoes">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">BROGUED CAP-TOE</p>
+          <h3>Wingtip Brogue</h3>
+          <div class="product-meta">
+            <span class="price">$199.00</span>
+            <button class="btn btn-outline-brass btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1616663308968-58162d332720?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="brown leather shoes on blue textile">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">DOUBLE MONK STRAP</p>
+          <h3>Monk Strap</h3>
+          <div class="product-meta">
+            <span class="price">$179.00</span>
+            <button class="btn btn-outline-brass btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="feature-strip reveal">
+      <div class="feature-item">
+        <span class="feature-mark">01</span>
+        <h4>Full-grain leather</h4>
+        <p>Sourced from tanneries we've worked with for two decades — no corrected grain, no shortcuts.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-mark">02</span>
+        <h4>Goodyear welt construction</h4>
+        <p>Resoleable by design. A pair of Oxfords bought today can outlive the box it came in.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-mark">03</span>
+        <h4>Hand-lasted, not molded</h4>
+        <p>Each last is shaped by a benchmaker's hand, not a machine template — it shows in the fit.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ LIFESTYLE BANNER ============ -->
+<div class="lifestyle-banner reveal">
+  <img src="https://images.unsplash.com/photo-1614253429340-98120bd6d753?fm=jpg&q=80&w=1600&auto=format&fit=crop" alt="close up of leather shoe craftsmanship">
+  <div class="lifestyle-overlay"></div>
+  <div class="lifestyle-content">
+    <div class="section-eyebrow classic-theme" style="color: var(--brass-soft); font-family: var(--serif); font-style: italic;">— In the workshop</div>
+    <h3>Every welt, stitched by hand</h3>
+    <p>A single pair passes through eleven benchmakers before it's ready to wear. Watch how we build the ones that last.</p>
+    <a href="#" class="btn btn-outline-brass">Watch the process</a>
+  </div>
+</div>
+
+<!-- ============ SPORT CATALOG ============ -->
+<section id="sport" class="sport-theme">
+  <div class="section-inner">
+
+    <div class="section-head reveal">
+      <div>
+        <div class="section-eyebrow">// THE LAB — PERFORMANCE COLLECTION</div>
+        <h2 class="section-title">Sport Shoes</h2>
+        <p class="section-desc">Every silhouette here has logged real miles before it shipped. Foam tuned, mesh mapped, tested past the point most shoes quit.</p>
+      </div>
+      <a href="#" class="btn btn-outline-volt">View all Sport</a>
+    </div>
+
+    <div class="bento-grid">
+
+      <article class="product-card featured reveal">
+        <div class="product-img-wrap">
+          <span class="tag tag-volt">New</span>
+          <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="unpaired red Nike sneaker">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">REACTIVE FOAM MIDSOLE</p>
+          <h3>Velocity Run</h3>
+          <div class="product-meta">
+            <span class="price">$139.00</span>
+            <button class="btn btn-outline-volt btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <span class="tag tag-sale">Sale</span>
+          <img src="https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="white and blue nike air force 1 high">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">COURT-GRADE OUTSOLE</p>
+          <h3>Air Court</h3>
+          <div class="product-meta">
+            <span class="price"><span class="was">$159</span>$149.00</span>
+            <button class="btn btn-outline-volt btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="green and black nike athletic shoe">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">LUGGED TRAIL GRIP</p>
+          <h3>Trail Grip X</h3>
+          <div class="product-meta">
+            <span class="price">$159.00</span>
+            <button class="btn btn-outline-volt btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1560769629-975ec94e6a86?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="pair of white-and-orange athletic shoes on white box">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">CROSS-TRAINING FIT</p>
+          <h3>Flex Trainer</h3>
+          <div class="product-meta">
+            <span class="price">$129.00</span>
+            <button class="btn btn-outline-volt btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <span class="tag tag-volt">New</span>
+          <img src="https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="white and red nike athletic shoe">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">RACE-DAY WEIGHT: 6.2OZ</p>
+          <h3>Pulse Racer</h3>
+          <div class="product-meta">
+            <span class="price">$145.00</span>
+            <button class="btn btn-outline-volt btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+      <article class="product-card reveal">
+        <div class="product-img-wrap">
+          <img src="https://images.unsplash.com/photo-1603787081207-362bcef7c144?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="blue and black nike high top sneakers">
+        </div>
+        <div class="product-info">
+          <p class="product-sub">HIGH-TOP ANKLE LOCK</p>
+          <h3>Court Flash</h3>
+          <div class="product-meta">
+            <span class="price">$135.00</span>
+            <button class="btn btn-outline-volt btn-small">Add</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="ticker-wrap reveal">
+      <div class="ticker-track">
+        <span>REACTIVE FOAM</span><span>ENGINEERED MESH</span><span>LUGGED OUTSOLE</span><span>HEEL-TO-TOE DROP 8MM</span><span>REINFORCED TOE BOX</span><span>MOISTURE-WICKING LINER</span>
+        <span>REACTIVE FOAM</span><span>ENGINEERED MESH</span><span>LUGGED OUTSOLE</span><span>HEEL-TO-TOE DROP 8MM</span><span>REINFORCED TOE BOX</span><span>MOISTURE-WICKING LINER</span>
+      </div>
+    </div>
+
+    <div class="feature-strip reveal">
+      <div class="feature-item">
+        <span class="feature-mark">01</span>
+        <h4>Reactive foam</h4>
+        <p>Compression-tested to 500 miles before we call a midsole finished.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-mark">02</span>
+        <h4>Engineered mesh upper</h4>
+        <p>Mapped zone by zone — mesh where you need airflow, support where you need lockdown.</p>
+      </div>
+      <div class="feature-item">
+        <span class="feature-mark">03</span>
+        <h4>Field-tested, not lab-only</h4>
+        <p>Every silhouette runs with our test crew on real roads and trails before release.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ TESTIMONIAL ============ -->
+<div class="testimonial-wrap">
+  <div class="testimonial-card reveal">
+    <div class="testimonial-mark">"</div>
+    <p>I've resoled the same pair of Oxfords twice in six years. They still look better than the day I bought them.</p>
+    <div class="testimonial-name">— M. Renner, wearing STRIDE since 2019</div>
+  </div>
+</div>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="newsletter">
+  <div class="newsletter-inner">
+    <div>
+      <h3>Join the workshop list</h3>
+      <p>Early access to new drops, restocks, and the occasional resoling tip.</p>
+    </div>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="your@email.com" required>
+      <button class="btn btn-brass" type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h5>Shop</h5>
+        <a href="#classic">Classic</a>
+        <a href="#sport">Sport</a>
+        <a href="#">Collections</a>
+        <a href="#">Sale</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="#">About</a>
+        <a href="#">The Workshop</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+      </div>
+      <div class="footer-col">
+        <h5>Support</h5>
+        <a href="#">Sizing Guide</a>
+        <a href="#">Returns</a>
+        <a href="#">Resoling</a>
+        <a href="#">Contact Us</a>
+      </div>
+      <div class="footer-col">
+        <h5>Get in Touch</h5>
+        <a href="mailto:hello@stride-shoes.com">hello@stride-shoes.com</a>
+        <a href="#">+1 (555) 019-2200</a>
+        <a href="#">Find a store</a>
+      </div>
+    </div>
+    <div class="footer-brand">STRIDE</div>
+    <div class="footer-bottom">
+      <span>© 2026 Stride Shoe Co.</span>
+      <span>Handmade since 1998</span>
+    </div>
+  </div>
+</footer>
+
+<div id="cartToast" class="toast">Added to cart ✓</div>
+
+<script>
+// Cart toast on product card click
+document.querySelectorAll('.product-card').forEach(function (card) {
+  card.addEventListener('click', function () {
+    var toast = document.getElementById('cartToast');
+    var productName = card.querySelector('h3').textContent;
+    toast.textContent = productName + ' added to cart ✓';
+    toast.classList.add('show');
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+  });
+});
+
+// Scroll reveal
+var revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function (el) { observer.observe(el); });
+} else {
+  revealEls.forEach(function (el) { el.classList.add('in'); });
+}
+</script>
+</body>
+</html>

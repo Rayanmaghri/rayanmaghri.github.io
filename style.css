@@ -1,0 +1,330 @@
+/* ---------------------------------------------
+   TOKENS — strict black / white / gray, no color.
+--------------------------------------------- */
+:root {
+  --black: #0a0a09;
+  --near-black: #141412;
+  --line: #2a2a27;
+  --gray: #6f6f6a;
+  --gray-light: #9a9a94;
+  --white: #f5f5f2;
+
+  --font-display: 'Archivo', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ---------------------------------------------
+   SIGNATURE TEXTURE — film grain overlay
+--------------------------------------------- */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------------------------------------------
+   SIGNATURE ELEMENT — soft glow that follows the
+   cursor. Purely grayscale, like a flashlight
+   through fog. Falls back to a static glow on touch.
+--------------------------------------------- */
+.glow {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  margin-left: -300px;
+  margin-top: -300px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+  z-index: 1;
+  transition: transform 0.15s ease-out;
+  transform: translate(50vw, 40vh);
+}
+
+/* ---------------------------------------------
+   NAV
+--------------------------------------------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem clamp(1.5rem, 6vw, 4rem);
+  background: rgba(10, 10, 9, 0.75);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav__mark {
+  height: 40px;
+  width: auto;
+  display: block;
+}
+.nav__links { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+.nav__links a {
+  font-size: 0.85rem;
+  letter-spacing: 0.03em;
+  color: var(--gray-light);
+  transition: color 0.2s ease;
+}
+.nav__links a:hover { color: var(--white); }
+
+/* ---------------------------------------------
+   MARQUEE — signature scrolling bracket strip
+--------------------------------------------- */
+.marquee {
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 0.9rem 0;
+  background: var(--near-black);
+}
+.marquee__track {
+  display: flex;
+  width: max-content;
+}
+.marquee__group {
+  display: flex;
+  gap: 3rem;
+  padding-right: 3rem;
+}
+.marquee__track span {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--gray);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+@keyframes scroll-left {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------------------------------------------
+   SHARED SECTION RULES
+--------------------------------------------- */
+main { position: relative; z-index: 2; }
+section {
+  padding: clamp(4rem, 10vw, 7rem) clamp(1.5rem, 6vw, 4rem);
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.section-label {
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--gray);
+  margin: 0 0 2rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+}
+
+/* ---------------------------------------------
+   HERO
+--------------------------------------------- */
+.hero {
+  padding-top: clamp(4rem, 10vw, 6rem);
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+}
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(3rem, 10vw, 7.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  margin: 0 0 2.5rem;
+}
+.hero__title-outline {
+  -webkit-text-stroke: 2px var(--white);
+  color: transparent;
+}
+.hero__lede {
+  max-width: 46ch;
+  font-size: 1rem;
+  color: var(--gray-light);
+  margin: 0 0 2.5rem;
+}
+.hero__cta {
+  display: inline-block;
+  font-size: 0.9rem;
+  padding: 0.9rem 1.6rem;
+  border: 1px solid var(--white);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.hero__cta:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* ---------------------------------------------
+   ABOUT
+--------------------------------------------- */
+.about__grid {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+.about__text p {
+  margin: 0 0 1.25rem;
+  color: var(--white);
+  max-width: 60ch;
+  font-size: 0.95rem;
+}
+.about__facts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+.about__facts li {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+.about__facts span { color: var(--gray); }
+.about__facts strong { font-weight: 500; }
+
+/* ---------------------------------------------
+   WORK
+--------------------------------------------- */
+.work__list { display: flex; flex-direction: column; }
+.work__item {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  gap: 1.5rem;
+  align-items: start;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
+  transition: opacity 0.2s ease;
+}
+.work__item:hover { opacity: 0.6; }
+.work__index {
+  color: var(--gray);
+  font-size: 0.9rem;
+  padding-top: 0.3rem;
+}
+.work__body h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+.work__body p {
+  margin: 0 0 0.9rem;
+  color: var(--gray-light);
+  max-width: 55ch;
+  font-size: 0.9rem;
+}
+.work__tags { display: flex; gap: 0.5rem; }
+.work__tags span {
+  font-size: 0.7rem;
+  color: var(--gray-light);
+  border: 1px solid var(--line);
+  padding: 0.2rem 0.6rem;
+}
+.work__link {
+  font-size: 0.85rem;
+  white-space: nowrap;
+  padding-top: 0.4rem;
+}
+
+/* ---------------------------------------------
+   CONTACT
+--------------------------------------------- */
+.contact__title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+  margin: 0 0 1rem;
+}
+.contact__lede {
+  color: var(--gray-light);
+  max-width: 50ch;
+  margin: 0 0 2rem;
+  font-size: 0.9rem;
+}
+.contact__email {
+  display: inline-block;
+  font-size: clamp(1.1rem, 3vw, 1.5rem);
+  border-bottom: 1px solid var(--white);
+  padding-bottom: 0.2rem;
+  margin-bottom: 2.5rem;
+}
+.contact__socials { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+.contact__socials a {
+  font-size: 0.85rem;
+  color: var(--gray-light);
+}
+.contact__socials a:hover { color: var(--white); }
+
+/* ---------------------------------------------
+   FOOTER
+--------------------------------------------- */
+.footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  padding: 2rem clamp(1.5rem, 6vw, 4rem) 2.5rem;
+  font-size: 0.8rem;
+  color: var(--gray);
+  border-top: 1px solid var(--line);
+}
+
+/* ---------------------------------------------
+   RESPONSIVE
+--------------------------------------------- */
+@media (max-width: 680px) {
+  .about__grid { grid-template-columns: 1fr; }
+  .work__item { grid-template-columns: 2rem 1fr; }
+  .work__link { grid-column: 2; }
+  .glow { display: none; }
+}
+
+/* ---------------------------------------------
+   ACCESSIBILITY
+--------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}
